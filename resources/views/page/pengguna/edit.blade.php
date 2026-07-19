@@ -165,6 +165,54 @@
 
                         </div>
 
+                        {{-- No. HP — sekarang auto terisi --}}
+                        <div class="form-group mt-3">
+
+                                <label>No. HP</label>
+
+                                    <input
+                                        type="text"
+                                        name="no_hp"
+                                        class="form-control @error('no_hp') is-invalid @enderror"
+                                        value="{{ old('no_hp', $user->no_hp) }}"
+                                        placeholder="Masukkan no. hp">
+
+                                @error('no_hp')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                                @enderror
+
+                        </div>
+
+                        {{-- Jabatan --}}
+                        <div class="form-group mt-3">
+
+                                <label>Jabatan</label>
+
+                                    <select
+                                        name="jabatan"
+                                        class="form-control">
+
+                                <option value="" {{ old('jabatan', $user->jabatan) == '' ? 'selected' : '' }}>
+                                    Pilih Jabatan
+                                </option>
+                                <option value="Staff" {{ old('jabatan', $user->jabatan) == 'Staff' ? 'selected' : '' }}>
+                                    Staff
+                                </option>
+                                <option value="Supervisor" {{ old('jabatan', $user->jabatan) == 'Supervisor' ? 'selected' : '' }}>
+                                    Supervisor
+                                </option>
+                                <option value="Manager" {{ old('jabatan', $user->jabatan) == 'Manager' ? 'selected' : '' }}>
+                                    Manager
+                                </option>
+                                <option value="Admin" {{ old('jabatan', $user->jabatan) == 'Admin' ? 'selected' : '' }}>
+                                    Admin
+                                </option>
+
+                                </select>
+
+                        </div>
                         {{-- Status --}}
                         <div class="form-group">
 
